@@ -272,6 +272,36 @@
     }
     .scroll-indicator { animation: bounce-down 2s ease-in-out infinite; }
 
+    /* ─── WhatsApp flutuante ─── */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .whatsapp-fab:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+    }
+    @keyframes whatsapp-ping {
+      0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .whatsapp-fab { animation: whatsapp-ping 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .whatsapp-fab:hover { animation: none; }
+
     /* scrollbar */
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-track { background: #0a0603; }
@@ -833,6 +863,19 @@
   </footer>
 
 </div><!-- /.ghl-wrapper -->
+
+<!-- ─── WhatsApp Floating Button ─── -->
+<!-- Substitua o número pelo WhatsApp real do Super Café -->
+<a class="whatsapp-fab"
+   href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20Super%20Caf%C3%A9!"
+   target="_blank"
+   rel="noopener"
+   aria-label="Falar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <path d="M14 2.333C7.556 2.333 2.333 7.556 2.333 14c0 2.022.536 3.916 1.472 5.556L2.333 25.667l6.294-1.444A11.58 11.58 0 0014 25.667c6.444 0 11.667-5.223 11.667-11.667C25.667 7.556 20.444 2.333 14 2.333z" fill="white"/>
+    <path d="M19.833 16.722c-.305-.153-1.806-.89-2.086-.992-.28-.1-.483-.153-.687.153-.203.305-.789.992-.967 1.196-.178.203-.355.229-.66.076-.305-.153-1.288-.475-2.452-1.513-.906-.808-1.517-1.806-1.695-2.111-.178-.305-.019-.47.134-.621.137-.137.305-.356.457-.534.153-.178.203-.305.305-.508.102-.203.051-.382-.025-.534-.076-.153-.687-1.653-.941-2.263-.248-.594-.499-.513-.687-.522-.178-.008-.381-.01-.585-.01-.203 0-.534.076-.814.382-.28.305-1.067 1.043-1.067 2.543s1.093 2.95 1.245 3.153c.153.203 2.147 3.28 5.203 4.597.728.314 1.295.501 1.737.642.73.232 1.393.199 1.918.121.585-.087 1.806-.738 2.06-1.451.255-.712.255-1.323.178-1.451-.076-.127-.28-.203-.585-.356z" fill="#25D366"/>
+  </svg>
+</a>
 
 
 <!-- ─────────────────────────────────────────
